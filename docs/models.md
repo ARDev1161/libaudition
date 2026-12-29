@@ -78,3 +78,14 @@ fixture is accepted, and corrupted or replaced archive bytes still fail
 before extraction or model loading. The source tags are mutable; archive
 pins are not legal/redistribution approval. All three are registered
 as unbundled, license-pending CI inputs.
+
+The diarization embedding is also pinned to the upstream maintainer's
+[2024 Hugging Face revision](https://huggingface.co/csukuangfj/speaker-embedding-models/tree/0743f301363dec56491a490f6d6cbc9d67f9a3bf).
+The GitHub release asset was replaced on 2026-11-19 (39,593,762 bytes,
+SHA-256 f1ee61be04000b50392a63442e5dd9feaea7e81dddd494d3647cf1c3d88a1498);
+CI run 52473479607 correctly rejected it. The historical download is
+39,593,761 bytes and matches the existing pin
+1a331345f04805badbb495c775a6ddffcdd1a732567d5ec8b3d5749e3c7a5e4b.
+The segmentation archive and test recording also match their existing
+pins. No model, scoring threshold or checksum was changed, and no
+redistribution rights are inferred.

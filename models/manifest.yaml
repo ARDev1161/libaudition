@@ -214,3 +214,16 @@ models:
     redistributable: false
     bundled: false
     purpose: ci-only speech fixture verified by main CI run 42514406590 job 128834178714
+  - id: eres2net-base-3dspeaker-ci
+    backend: sherpa-onnx
+    task: speaker_embedding
+    source: https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/0743f301363dec56491a490f6d6cbc9d67f9a3bf/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+    ci_filename: diarization-embedding.onnx
+    source_revision: 0743f301363dec56491a490f6d6cbc9d67f9a3bf
+    sha256: 1a331345f04805badbb495c775a6ddffcdd1a732567d5ec8b3d5749e3c7a5e4b
+    license: UNVERIFIED
+    license_review: pending
+    commercial: false
+    redistributable: false
+    bundled: false
+    purpose: ci-only exact historical speaker embedding used by regression and DER diagnostic
