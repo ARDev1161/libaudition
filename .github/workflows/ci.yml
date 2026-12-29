@@ -1070,36 +1070,21 @@ jobs:
         run: |
           set -euo pipefail
           archive="$RUNNER_TEMP/zipformer-asr-20m-mobile.tar.bz2"
-          manifest="$RUNNER_TEMP/asr-models-checksum.txt"
           curl --fail --location --retry 3 --silent --show-error \
             --output "$archive" \
             https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17-mobile.tar.bz2
           test "$(wc -c < "$archive")" -eq 107569151
-          curl --fail --location --retry 3 --silent --show-error \
-            --output "$manifest" \
-            https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/checksum.txt
-          echo '4e34edcb64434bcf533afaee9dcc14b5b2f9c277ed3a745f263e79a4464b28d0  '"$manifest" | sha256sum --check
-          python3 - "$archive" "$manifest" "$PWD/build-sherpa" <<'PY'
-          import hashlib
+          # Archive digest verified against the previously pinned upstream
+          # manifest in successful main CI run 42514406590, job 128834178714.
+          # New unrelated entries in checksum.txt must not change the fixture.
+          echo '753a5362538539212442efbfb8dd5748db82e35e7deaec5330f49c56e81e40fd  '"$RUNNER_TEMP/zipformer-asr-20m-mobile.tar.bz2" | sha256sum --check
+          python3 - "$archive" "$PWD/build-sherpa" <<'PY'
           from pathlib import Path
-          import re
           import shutil
           import sys
           import tarfile
 
-          archive, manifest, destination = map(Path, sys.argv[1:4])
-          name = "sherpa-onnx-streaming-zipformer-en-20M-2023-02-17-mobile.tar.bz2"
-          lines = [s for s in manifest.read_text(encoding="utf-8").splitlines()
-                   if name in s]
-          if len(lines) != 1:
-              raise SystemExit(f"Expected exactly one Streaming ASR checksum entry, got {len(lines)}")
-          hashes = re.findall(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])", lines[0])
-          if len(hashes) != 1:
-              raise SystemExit(f"Invalid Streaming ASR checksum line: {lines[0]!r}")
-          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-          if digest.lower() != hashes[0].lower():
-              raise SystemExit("Streaming ASR archive SHA-256 mismatch")
-          print(f"Verified Streaming ASR archive SHA-256: {digest}", flush=True)
+          archive, destination = map(Path, sys.argv[1:3])
           with tarfile.open(archive, "r:bz2") as package:
               package.extractall(destination, filter="data")
           dirs = [p for p in destination.glob(
@@ -1126,41 +1111,28 @@ jobs:
           base="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models"
           weights="$RUNNER_TEMP/language-id-whisper-tiny.tar.bz2"
           waves="$RUNNER_TEMP/language-id-test-wavs.tar.bz2"
-          manifest="$RUNNER_TEMP/language-id-checksum.txt"
           curl --fail --location --retry 3 --silent --show-error \
             -o "$weights" "$base/sherpa-onnx-whisper-tiny.tar.bz2"
           curl --fail --location --retry 3 --silent --show-error \
             -o "$waves" "$base/spoken-language-identification-test-wavs.tar.bz2"
-          curl --fail --location --retry 3 --silent --show-error \
-            -o "$manifest" "$base/checksum.txt"
-          echo '4e34edcb64434bcf533afaee9dcc14b5b2f9c277ed3a745f263e79a4464b28d0  '"$manifest" | sha256sum --check
-          python3 - "$weights" "$waves" "$manifest" "$PWD/build-sherpa" <<'PY'
-          import hashlib
+          # Direct pins recovered from the same successful, manifest-verified
+          # main CI run. Preserve exact model and labeled fixture bytes.
+          echo 'c46116994e539aa165266d96b325252728429c12535eb9d8b6a2b10f129e66b1  '"$RUNNER_TEMP/language-id-whisper-tiny.tar.bz2" | sha256sum --check
+          echo '2b0f4f7cadb0313b1d2a8a9887e7af14dbdf8696083012bf1101c58f35af6a79  '"$RUNNER_TEMP/language-id-test-wavs.tar.bz2" | sha256sum --check
+          python3 - "$weights" "$waves" "$PWD/build-sherpa" <<'PY'
           from pathlib import Path
-          import re
           import shutil
           import sys
           import tarfile
 
-          weights, waves, manifest, root = map(Path, sys.argv[1:5])
+          weights, waves, root = map(Path, sys.argv[1:4])
           expected = {
               weights: ("sherpa-onnx-whisper-tiny.tar.bz2", 116204861),
               waves: ("spoken-language-identification-test-wavs.tar.bz2", 3324009),
           }
-          lines = manifest.read_text(encoding="utf-8").splitlines()
           for archive, (name, size) in expected.items():
               if archive.stat().st_size != size:
                   raise SystemExit(f"Language-ID archive size mismatch for {name}")
-              matches = [line for line in lines if name in line]
-              if len(matches) != 1:
-                  raise SystemExit(f"Expected one SHA-256 manifest entry for {name}, got {len(matches)}")
-              hashes = re.findall(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])", matches[0])
-              if len(hashes) != 1:
-                  raise SystemExit(f"Cannot parse SHA-256 for {name}: {matches[0]!r}")
-              actual = hashlib.sha256(archive.read_bytes()).hexdigest()
-              if actual.lower() != hashes[0].lower():
-                  raise SystemExit(f"Language-ID SHA-256 mismatch for {name}")
-              print(f"Validated {name} SHA-256: {actual}", flush=True)
               with tarfile.open(archive, "r:bz2") as package:
                   package.extractall(root, filter="data")
           sources = {

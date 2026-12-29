@@ -175,3 +175,42 @@ models:
     redistributable: false
     bundled: false
     purpose: ci-only Piper TTS archive; bundled voice/espeak components require separate license audit
+  - id: zipformer-streaming-en-20m-ci
+    backend: sherpa-onnx
+    task: automatic_speech_recognition
+    source: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17-mobile.tar.bz2
+    ci_filename: zipformer-asr-20m-mobile.tar.bz2
+    source_revision: github-release-asr-models-UNVERIFIED
+    sha256: 753a5362538539212442efbfb8dd5748db82e35e7deaec5330f49c56e81e40fd
+    license: UNVERIFIED
+    license_review: pending
+    commercial: false
+    redistributable: false
+    bundled: false
+    purpose: ci-only archive verified by main CI run 42514406590 job 128834178714
+  - id: whisper-tiny-multilingual-language-id-ci
+    backend: sherpa-onnx
+    task: spoken_language_identification
+    source: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-tiny.tar.bz2
+    ci_filename: language-id-whisper-tiny.tar.bz2
+    source_revision: github-release-asr-models-UNVERIFIED
+    sha256: c46116994e539aa165266d96b325252728429c12535eb9d8b6a2b10f129e66b1
+    license: UNVERIFIED
+    license_review: pending
+    commercial: false
+    redistributable: false
+    bundled: false
+    purpose: ci-only archive verified by main CI run 42514406590 job 128834178714
+  - id: spoken-language-id-test-wavs-ci
+    backend: sherpa-onnx
+    task: spoken_language_identification_fixture
+    source: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/spoken-language-identification-test-wavs.tar.bz2
+    ci_filename: language-id-test-wavs.tar.bz2
+    source_revision: github-release-asr-models-UNVERIFIED
+    sha256: 2b0f4f7cadb0313b1d2a8a9887e7af14dbdf8696083012bf1101c58f35af6a79
+    license: UNVERIFIED
+    license_review: pending
+    commercial: false
+    redistributable: false
+    bundled: false
+    purpose: ci-only speech fixture verified by main CI run 42514406590 job 128834178714
