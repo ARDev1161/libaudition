@@ -57,6 +57,7 @@ def main():
     p.add_argument("--fixtures",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--libaudition-commit",required=True)
+    p.add_argument("--trace-sss", action="store_true")
     p.add_argument("--time-tool",type=Path,default=Path("/usr/bin/time"))
     p.add_argument("--repeat",type=int,default=3)
     p.add_argument("--profiles",nargs="+",choices=("default","horizontal"), default=["default","horizontal"])
@@ -97,6 +98,7 @@ def main():
             "disclaimer":"Actual ODAS replay of analytic fixtures. Not real speech, hardware, or SSS quality acceptance."}
     for profile in a.profiles:
         flags=["--horizontal-sources"] if profile=="horizontal" else []
+        if a.trace_sss: flags.append("--trace-sss")
         config={"libaudition_commit_sha":a.libaudition_commit,"runner_source_sha256":report["runner_source_sha256"],
                 "hop_samples":128,"frame_samples":256,**FIXTURE_GEOMETRY,
                 "runner_flags":flags,"profile":profile,"seed_policy":"ODAS defaults; no forced random seed; fixture deterministic",

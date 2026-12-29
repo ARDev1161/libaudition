@@ -7,6 +7,7 @@ on:
       - 'tests/integration/test_acoustix*.py'
       - 'tests/integration/offline_pipeline_runner.cpp'
       - 'tests/integration/generate_spatial_fixtures.py'
+      - 'tests/integration/generate_spatial_stems.py'
       - '.github/workflows/acoustix-portable-benchmarks.yml'
   workflow_dispatch:
 
@@ -19,6 +20,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install benchmark-only numerical dependency
+        run: python3 -m pip install numpy==2.2.6
       - name: Validate metric and comparison contracts
         run: python3 -m unittest discover -s tests/integration -p 'test_acoustix*.py' -v
       - name: Install native prerequisites
@@ -54,16 +60,25 @@ jobs:
           python3 tests/integration/generate_spatial_fixtures.py --output "$RUNNER_TEMP/spatial-fixtures"
           python3 tests/integration/acoustix_run_native_ab.py \
             --fixtures "$RUNNER_TEMP/spatial-fixtures" --output "$RUNNER_TEMP/spatial-report" \
-            --libaudition-commit "$(git rev-parse HEAD)" --repeat 1 \
+            --libaudition-commit "$(git rev-parse HEAD)" --repeat 1 --trace-sss \
             --upstream-runner "$RUNNER_TEMP/odas-upstream/libaudition/tests/audition_offline_integration" \
             --upstream-libodas "$RUNNER_TEMP/odas-upstream/install/lib/libodas.so" \
             --upstream-commit bcb845434495e293df3d48f1203b7a86e1852449 \
             --dev-runner "$RUNNER_TEMP/odas-dev/libaudition/tests/audition_offline_integration" \
             --dev-libodas "$RUNNER_TEMP/odas-dev/install/lib/libodas.so" \
             --dev-commit 4c8e3bfcb56124ee340477a2443ea2ebe11ee712
+      - name: Validate separated sample timeline and score analytic references
+        run: |
+          python3 tests/integration/generate_spatial_stems.py \
+            --fixtures "$RUNNER_TEMP/spatial-fixtures" --output "$RUNNER_TEMP/spatial-stems"
+          python3 tests/integration/acoustix_score_sss.py \
+            --fixtures "$RUNNER_TEMP/spatial-fixtures" --stems "$RUNNER_TEMP/spatial-stems" \
+            --replay "$RUNNER_TEMP/spatial-report" --output "$RUNNER_TEMP/spatial-report/sss-report.json"
       - name: Upload measured diagnostics (not a quality gate)
         uses: actions/upload-artifact@v4
         with:
           name: acoustix-native-paired-report
-          path: ${{ runner.temp }}/spatial-report/report.json
+          path: |
+            ${{ runner.temp }}/spatial-report/report.json
+            ${{ runner.temp }}/spatial-report/sss-report.json
           if-no-files-found: error

@@ -97,3 +97,76 @@ Next: freeze a licensed real corpus and compare the two native arms using
 the exact same recorded input, independent oracle and timestamp contract;
 record sample-aligned separated outputs before enabling SSS acceptance.
 Keep experimental backend changes isolated from the stable library API.
+
+## Second measured increment: separated PCM timeline and analytic stems
+
+The optional `--trace-sss` native runner now writes exact little-endian
+float32 output plus a CSV index with hop, track ID, capture timestamp,
+sequence and sample offset. The independent validator rejects duplicate
+IDs within a hop, nonfinite/truncated samples, clock mismatch, incorrect
+offsets and count mismatch. Missing separated hops remain gaps on the
+input timeline; no concatenation into a fake continuous source. The
+reported capture timestamp matches the input hop, not the actual delayed
+acoustic content.
+
+The frozen fixture generator supplies deterministic clean source
+stems at the array center; the sum matches the actual PCM16 channel-zero
+mixture within quantization error. We use the static single-source case
+only to calibrate a common nonnegative delay for each backend/profile
+(up to 1024 samples), and the remaining scenarios for scoring. No
+per-speaker or scene-specific lag search. Association uses independent
+oracle directions and actual SST tracks, not signal similarity. Coverage
+is reported explicitly; gaps are zero-filled for complete-interval scores
+and wholly absent outputs remain unmeasured. The overlap SI-SDRi is
+relative to the same center reference mixture. Interference/target
+projection and target gain are diagnostic linear decompositions, not
+speech retention or perceptual scores.
+
+Measured one replay per arm/profile/case (16 actual native replays).
+Both default-profile arms remain blocked: no direction-matched static
+calibration is available. Both horizontal-diagnostic arms calibrated
+the same 128-sample (8 ms) delay with correlation >0.9995. Measured
+held-out results:
+
+| Diagnostic measure | Upstream | ODAS dev |
+|---|---:|---:|
+| Moving source active SI-SDR | 9.656 dB | 9.672 dB |
+| Moving source active coverage | 98.72% | 98.72% |
+| Two sources, A overlap coverage | 100% | 100% |
+| Two sources, A overlap SI-SDR improvement | +2.082 dB | +2.082 dB |
+| Two sources, B overlap coverage | 40.69% | 40.69% |
+| Two sources, B overlap SI-SDR improvement | -4.952 dB | -4.952 dB |
+| B target projection gain | -8.115 dB | -8.115 dB |
+
+The horizontal prior does not establish reliable separation: the
+later-acquired source B is substantially missing and its output is
+worse than the raw center mixture. Dev is effectively identical to the
+upstream arm on these analytic inputs and is not promoted. These are
+not recordings of voices or rooms; raw-frame count is still not
+separation quality. The full convolved reference corpus, real speech
+retention, independent retirement latency and ASR remain open.
+No available actual Acoustix T03/T04/T07 WAV/stem library file was found;
+the previously referenced frozen T03 artifact run 42445272845 presently
+lists no downloadable artifact. Do not synthesize or claim the real
+recordings. The real-corpus CI job is opt-in and was skipped.
+
+Exact trace identifiers, calibration and all scores:
+[SSS diagnostic](evidence/spatial_native_sss_2026-12-29.json);
+[native replay evidence](evidence/spatial_native_sss_replay_2026-12-29.json).
+The test-only runner source and binaries are hashed; the base source
+revision is PR #114, and the added trace is the change in this increment.
+Fifty comparator/timeline tests passed locally. The prior portable
+native workflow run 52457251516 and WebRTC APM passed. Its separate
+main CI job sherpa-backend stopped when the upstream streaming-ASR
+checksum manifest no longer matched the pinned digest; no checksum
+gate was weakened or silently accepted.
+
+The portable benchmark workflow now additionally installs NumPy for
+test-side SSS scoring and exercises the raw-timeline path, not runtime
+dependencies. To reproduce, use the pinned native replay command with
+`--trace-sss`, then:
+
+```sh
+python3 tests/integration/generate_spatial_stems.py --fixtures /tmp/spatial-fixtures --output /tmp/spatial-stems
+python3 tests/integration/acoustix_score_sss.py --fixtures /tmp/spatial-fixtures --stems /tmp/spatial-stems --replay /tmp/spatial-report --output /tmp/sss-report.json
+```
