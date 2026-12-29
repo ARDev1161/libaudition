@@ -1,0 +1,239 @@
+{
+  "libaudition_base_commit": "48a457943920c17062472e69eb9370c8b081a202",
+  "note": "Analytic far-field PCM, not real speech or room recordings. Fixed single-source calibration; missing data is not a quality pass.",
+  "oracle_sha256": "f75f61349d742dc0f5f2ba76f7883d913f7858e2d26125cd5901a5e6e84176ea",
+  "profiles": {
+    "default": {
+      "dev": {
+        "calibration": null,
+        "cases": {},
+        "status": "BLOCKED_NO_CALIBRATION",
+        "trace_sha256": {
+          "moving": {
+            "observations.csv": "eeb265efa995fe917432c32bdfb86d009aa88163f04a0613ff64002c04f99269",
+            "separated_frames.csv": "ff411a6b1c84cc974d1a1f1d935f90a0f8f51087378335168a1a288e0f913d43",
+            "separated_pcm.f32le": "ebe8590449d48fd87d92ce99c65269f8a168e7cc416ac1fef8a2b672e04ff97f",
+            "summary.json": "32caf14c1c74a86691fc792cb1fdf7b30bb120b24fc3f9bd98938eeff36dd466"
+          },
+          "silence": {
+            "observations.csv": "8c24e93756b5b0641c655bb6d3039c4e04a0c368400d0e6164fffd2bc4381eb4",
+            "separated_frames.csv": "fbbd28d170384bd635f0f220774115106f08d56a3a0c2f0effe032c4f04637af",
+            "separated_pcm.f32le": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "summary.json": "b47d7760bf4d2ddd2304685b55f9f362c067ddb341714dc18b93e7400bd22a19"
+          },
+          "static": {
+            "observations.csv": "7212345c7ca885d73abbd51d9f48ba6d4f7ab6c3a285ce8ae33801b556808fad",
+            "separated_frames.csv": "6066afdda92bfd2553f42b57e534a2caf38697518159ea0fc0e7e45951bce2a4",
+            "separated_pcm.f32le": "27e0e2a10c91993a0149e7a329acfbb0f6351090fd049d065e69e48a8a7ef5b9",
+            "summary.json": "a150b1182950d59ddc54ef4854fcefdf4ec58a2406ebf4553ab7ad98f399ec80"
+          },
+          "two": {
+            "observations.csv": "2f52a4920d71275644b3b2675a0c4cf8cb097a60e3e57d9ce8e63dedecdfc286",
+            "separated_frames.csv": "71128b7ca3746b9852ddf1dd0eaa365a16cd0e3bb61f3225324fec7efd34b7e4",
+            "separated_pcm.f32le": "099355119433f72430bc6c2a12526db3a0a97b667e27a76ea5187128e959254b",
+            "summary.json": "9f950b78cf14b207fcc04a2bd26cc0d17492bb9e96f57072c9873c90b54c434e"
+          }
+        }
+      },
+      "upstream": {
+        "calibration": null,
+        "cases": {},
+        "status": "BLOCKED_NO_CALIBRATION",
+        "trace_sha256": {
+          "moving": {
+            "observations.csv": "0e0dba03c308c8c1f0728618fa130084999cb2341f380caccd1a3d4b80019899",
+            "separated_frames.csv": "a69631e11d49d920d10404f5c6e6d7adaace15afbd3db0d2ca4396d218ef6010",
+            "separated_pcm.f32le": "666980aad8edd910703f5105f082d8b5198c71941b400e8140feee4b3c73168f",
+            "summary.json": "2badb4955d387f76c86e1478c81da2147f7e0f63191e12ca6ee091f70aa313c6"
+          },
+          "silence": {
+            "observations.csv": "8c24e93756b5b0641c655bb6d3039c4e04a0c368400d0e6164fffd2bc4381eb4",
+            "separated_frames.csv": "fbbd28d170384bd635f0f220774115106f08d56a3a0c2f0effe032c4f04637af",
+            "separated_pcm.f32le": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "summary.json": "b47d7760bf4d2ddd2304685b55f9f362c067ddb341714dc18b93e7400bd22a19"
+          },
+          "static": {
+            "observations.csv": "b0957c5fbb8a33f7e435befbe20b73d470e4d7df22642309c4ddbb3bb9f3a004",
+            "separated_frames.csv": "fbbd28d170384bd635f0f220774115106f08d56a3a0c2f0effe032c4f04637af",
+            "separated_pcm.f32le": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "summary.json": "a6db9418a88599c26940a27b1bf67a21ccf3b13a532c1bb4fdbffc736095f222"
+          },
+          "two": {
+            "observations.csv": "eea4c435fc32e8665eefcfa9b43421ae56ec191d5fdd8ea01bca21c3c1ea6990",
+            "separated_frames.csv": "e7abcd1b7671c99ab117ea3e644a8412c71c569fd09025c49348025ce23ef321",
+            "separated_pcm.f32le": "a920a5f3714b9ad86d77d68150ee325ea84cffd65ce0612b1a47e5c4d390ae37",
+            "summary.json": "41aae5f9c8de8c2b96e9a296e17e3cce911e6a57c6f9efc7509380c4996469f3"
+          }
+        }
+      }
+    },
+    "horizontal": {
+      "dev": {
+        "calibration": {
+          "correlation": 0.9996894636301902,
+          "delay": 128,
+          "matched_samples": 58112,
+          "runner_up_correlation": 0.9200999634158126
+        },
+        "cases": {
+          "moving": {
+            "a": {
+              "active_coverage": 0.9872,
+              "active_si_sdr_db": 9.671581085424258,
+              "interference_to_target_projection_db": null,
+              "mixture_overlap_si_sdr_db": null,
+              "overlap_coverage": null,
+              "overlap_samples": 0,
+              "overlap_si_sdr_db": null,
+              "overlap_si_sdri_db": null,
+              "target_projection_gain_db": null
+            }
+          },
+          "two": {
+            "a": {
+              "active_coverage": 0.9866666666666667,
+              "active_si_sdr_db": 3.1666943972072574,
+              "interference_to_target_projection_db": -2.4314612118560284,
+              "mixture_overlap_si_sdr_db": 0.1525479330915171,
+              "overlap_coverage": 1.0,
+              "overlap_samples": 56000,
+              "overlap_si_sdr_db": 2.234662177070086,
+              "overlap_si_sdri_db": 2.0821142439785687,
+              "target_projection_gain_db": -0.14868960002032017
+            },
+            "b": {
+              "active_coverage": 0.48,
+              "active_si_sdr_db": -3.2092792666942627,
+              "interference_to_target_projection_db": -2.4333861997623556,
+              "mixture_overlap_si_sdr_db": 0.15440468050365694,
+              "overlap_coverage": 0.40685714285714286,
+              "overlap_samples": 56000,
+              "overlap_si_sdr_db": -4.797126831962758,
+              "overlap_si_sdri_db": -4.951531512466414,
+              "target_projection_gain_db": -8.114726745657254
+            }
+          }
+        },
+        "status": "MEASURED_ANALYTIC",
+        "trace_sha256": {
+          "moving": {
+            "observations.csv": "af409f9ba80f2d0306c3ede268ec7dda7f5d7fe370e803453d7948847c9b75a2",
+            "separated_frames.csv": "0b4ad0c0df868e0298cb124f02aea072b4f84fa65bc1289aa1359fe0e6605e91",
+            "separated_pcm.f32le": "35a4b1fc77e894f71bb54e58950b28a3bab9685355ef21a67bebf82d99b17f3e",
+            "summary.json": "422dca87a4b84b2729e3ae753fb25bbdb34368e6dc3889544024884772790370"
+          },
+          "silence": {
+            "observations.csv": "8c24e93756b5b0641c655bb6d3039c4e04a0c368400d0e6164fffd2bc4381eb4",
+            "separated_frames.csv": "fbbd28d170384bd635f0f220774115106f08d56a3a0c2f0effe032c4f04637af",
+            "separated_pcm.f32le": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "summary.json": "b47d7760bf4d2ddd2304685b55f9f362c067ddb341714dc18b93e7400bd22a19"
+          },
+          "static": {
+            "observations.csv": "f5fc87f8bdb80848073ef0a6ba4ca8df26d249635688006b9c072ddbb3b86150",
+            "separated_frames.csv": "9b193818fd5c9f3be875a43905732d92b439358da903459ff8ff7a2e3edf8866",
+            "separated_pcm.f32le": "2c0f810c85f04eb2e10f78fc6158c2b4b5dcc63eb944093b794d3159d664773f",
+            "summary.json": "857cebd3ab1ebf0f3461d6ea4f769ea58413d97f62487cfc38aa489fa00a1ea4"
+          },
+          "two": {
+            "observations.csv": "a9ed2ae850c2e13ac0fe96e53a993872ed1b98492a5e5809dea29453412a342a",
+            "separated_frames.csv": "cf0eefcf795b201afa0486758ad7b4e665014d7384f1c119f188de040c9c39cd",
+            "separated_pcm.f32le": "b9c4425436cd6932f0f108decb55b5b6c942bd0b870790143f1a2da930005d44",
+            "summary.json": "3dd76c0c099a5633e8334788ed1b83aab96bb7349303e581373301b9cc9b3566"
+          }
+        }
+      },
+      "upstream": {
+        "calibration": {
+          "correlation": 0.9995349169467872,
+          "delay": 128,
+          "matched_samples": 62208,
+          "runner_up_correlation": 0.9206568304363841
+        },
+        "cases": {
+          "moving": {
+            "a": {
+              "active_coverage": 0.9872,
+              "active_si_sdr_db": 9.655924831698496,
+              "interference_to_target_projection_db": null,
+              "mixture_overlap_si_sdr_db": null,
+              "overlap_coverage": null,
+              "overlap_samples": 0,
+              "overlap_si_sdr_db": null,
+              "overlap_si_sdri_db": null,
+              "target_projection_gain_db": null
+            }
+          },
+          "two": {
+            "a": {
+              "active_coverage": 0.9866666666666667,
+              "active_si_sdr_db": 3.1667092924299247,
+              "interference_to_target_projection_db": -2.43147937649486,
+              "mixture_overlap_si_sdr_db": 0.1525479330915171,
+              "overlap_coverage": 1.0,
+              "overlap_samples": 56000,
+              "overlap_si_sdr_db": 2.2346777250766032,
+              "overlap_si_sdri_db": 2.082129791985086,
+              "target_projection_gain_db": -0.14868423951053028
+            },
+            "b": {
+              "active_coverage": 0.48,
+              "active_si_sdr_db": -3.209279186749161,
+              "interference_to_target_projection_db": -2.4333862896603105,
+              "mixture_overlap_si_sdr_db": 0.15440468050365694,
+              "overlap_coverage": 0.40685714285714286,
+              "overlap_samples": 56000,
+              "overlap_si_sdr_db": -4.797126789976639,
+              "overlap_si_sdri_db": -4.951531470480296,
+              "target_projection_gain_db": -8.114726696101183
+            }
+          }
+        },
+        "status": "MEASURED_ANALYTIC",
+        "trace_sha256": {
+          "moving": {
+            "observations.csv": "fe06c8c8f406b3525692e6fe330a36709256976cf280687126e06e23db7ae3e9",
+            "separated_frames.csv": "0b4ad0c0df868e0298cb124f02aea072b4f84fa65bc1289aa1359fe0e6605e91",
+            "separated_pcm.f32le": "136272aeac079a629e96361a740c4200ca20a0741244a730db4d4a76be1a83fd",
+            "summary.json": "422dca87a4b84b2729e3ae753fb25bbdb34368e6dc3889544024884772790370"
+          },
+          "silence": {
+            "observations.csv": "8c24e93756b5b0641c655bb6d3039c4e04a0c368400d0e6164fffd2bc4381eb4",
+            "separated_frames.csv": "fbbd28d170384bd635f0f220774115106f08d56a3a0c2f0effe032c4f04637af",
+            "separated_pcm.f32le": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "summary.json": "b47d7760bf4d2ddd2304685b55f9f362c067ddb341714dc18b93e7400bd22a19"
+          },
+          "static": {
+            "observations.csv": "394ba310c4cee0d1e15903736de6cc1e3bcae866a53228918ba1518472d60f2f",
+            "separated_frames.csv": "d5e6acfefc3bd9c79788bbbab7f3ed9a725a5cd97c9e1748966d9b4d8ccf26d6",
+            "separated_pcm.f32le": "5e2583ed1e8b272be005f048910cc0e12599119ed0291370256dffee590b9c94",
+            "summary.json": "4ad9c6a2e6f5d70e093f11658e624641071e05bcdcf29dda36da4853360a3eb4"
+          },
+          "two": {
+            "observations.csv": "d7b56abddfd96dc5218b1de3d44fce72487b68e67d4456b2600ce7864099dc0f",
+            "separated_frames.csv": "2d71f9353c8764e7dd5f18cfdaeb6267f1706e5a695ed57ce27d6c3fbc3e673e",
+            "separated_pcm.f32le": "f9eb824f3b0baa603b415f106e03f61e5b255131daa296f5dd8f3f8618a040b7",
+            "summary.json": "3dd76c0c099a5633e8334788ed1b83aab96bb7349303e581373301b9cc9b3566"
+          }
+        }
+      }
+    }
+  },
+  "replay_report_sha256": "24a213d756f70abfeef6ff3a1bbd05a4e8352b5260347f20f6a92e78fe42930f",
+  "roles": {
+    "dev": {
+      "commit": "4c8e3bfcb56124ee340477a2443ea2ebe11ee712",
+      "odas_binary_sha256": "2efbdd0033f958e03032124fb93bc79724b680c0c48fd90a1851dd7156bc41fc",
+      "repository": "ARDev1161/odas",
+      "runner_binary_sha256": "834db935b202a5f408b81708ed240910d7932f95b236e1f480928c1c1628031c"
+    },
+    "upstream": {
+      "commit": "bcb845434495e293df3d48f1203b7a86e1852449",
+      "odas_binary_sha256": "2afed2e3b5765a0a7ba837bc70a2387b4839cfcef44ababd66259f8ce371790c",
+      "repository": "introlab/odas",
+      "runner_binary_sha256": "227d685b7287cbcf2b6f64fcee3f866db2344cbd8c8a3faf955183ac969d4c20"
+    }
+  },
+  "runner_source_sha256": "6f994ba47b0dd509bbd2918401563bd476877a25161591ae5c6662a045098776",
+  "schema": "libaudition.analytic-sss-diagnostic.v1",
+  "stem_manifest_sha256": "1f64abadc584913e551446ca696239374a4d56f5b92841da74e1e0797b67edfb"
+}

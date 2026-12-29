@@ -15,6 +15,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -109,7 +110,7 @@ void writeObservation(std::ostream& out, std::uint64_t hop,
 }
 
 int run(const fs::path& path, const fs::path& outputDir,
-        bool horizontalSources, const std::vector<std::string>& microphones) {
+        bool horizontalSources, const std::vector<std::string>& microphones, bool traceSss) {
     const auto wav = audition::io::loadWav(path);
     const auto format = wav.audio.format();
     const auto options = optionsForFixture(horizontalSources, microphones);
@@ -129,6 +130,16 @@ int run(const fs::path& path, const fs::path& outputDir,
     if (!trace) throw std::runtime_error("Cannot create observations.csv");
     trace << "hop,kind,id,x,y,z,activity\n";
     trace << std::setprecision(10);
+
+    std::ofstream separatedIndex, separatedPcm;
+    std::uint64_t separatedOffset = 0;
+    if (traceSss) {
+        separatedIndex.open(outputDir / "separated_frames.csv", std::ios::trunc);
+        separatedPcm.open(outputDir / "separated_pcm.f32le", std::ios::binary | std::ios::trunc);
+        if (!separatedIndex || !separatedPcm)
+            throw std::runtime_error("Cannot create separated PCM trace");
+        separatedIndex << "hop,track_id,capture_ns,sequence,offset_samples,count\n";
+    }
 
     audition::OdasSpatialEngine engine{options};
     audition::recording::SourceWavRecorder recorder{
@@ -184,6 +195,31 @@ int run(const fs::path& path, const fs::path& outputDir,
             for (const float sample : frame.audio.samples())
                 if (!std::isfinite(sample))
                     throw std::runtime_error("Nonfinite ODAS SSS sample");
+            if (traceSss) {
+                // Preserve the original output clock, epoch identity and
+                // every raw float. Do not concatenate missing hops into a
+                // fake continuous timeline or infer acoustic delay here.
+                const auto stamp = frame.audio.captureTime();
+                if (!stamp.comparableWith(input.captureTime()) ||
+                    stamp.nanoseconds() != input.captureTime().nanoseconds() ||
+                    frame.audio.sequenceNumber() != input.sequenceNumber())
+                    throw std::runtime_error("Separated frame capture clock mismatch");
+                static_assert(sizeof(float) == 4U && std::numeric_limits<float>::is_iec559);
+                for (const float sample : frame.audio.samples()) {
+                    std::uint32_t bits{};
+                    std::memcpy(&bits, &sample, sizeof(bits));
+                    char bytes[4];
+                    for (unsigned i = 0; i < 4U; ++i)
+                        bytes[i] = static_cast<char>((bits >> (8U * i)) & 0xffU);
+                    separatedPcm.write(bytes, 4);
+                }
+                separatedIndex << hop << ',' << id << ',' << stamp.nanoseconds()
+                    << ',' << frame.audio.sequenceNumber() << ',' << separatedOffset
+                    << ',' << hopSize << '\n';
+                separatedOffset += hopSize;
+                if (!separatedIndex || !separatedPcm)
+                    throw std::runtime_error("Cannot write separated PCM trace");
+            }
             ++separatedFrames;
             const auto written = recorder.append(id, frame.audio.samples());
             if (!written.recording_id)
@@ -208,6 +244,11 @@ int run(const fs::path& path, const fs::path& outputDir,
     }
     recorder.closeAll();
     trace.close();
+    if (traceSss) {
+        separatedIndex.close(); separatedPcm.close();
+        if (!separatedIndex || !separatedPcm)
+            throw std::runtime_error("Cannot flush separated PCM trace");
+    }
 
     const auto entries = recorder.entries();
     if (entries.size() != seenTracks.size())
@@ -258,15 +299,18 @@ int run(const fs::path& path, const fs::path& outputDir,
 int main(int argc, char** argv) {
     if (argc < 3) {
         std::cerr << "Usage: audition_offline_integration INPUT_WAV OUTPUT_DIR "
-                     "[--horizontal-sources] [--mic CHANNEL:X:Y:Z ...]\n";
+                     "[--horizontal-sources] [--trace-sss] [--mic CHANNEL:X:Y:Z ...]\n";
         return 2;
     }
     bool horizontal = false;
+    bool traceSss = false;
     std::vector<std::string> microphones;
     for (int i = 3; i < argc; ++i) {
         const std::string flag{argv[i]};
         if (flag == "--horizontal-sources") {
             horizontal = true;
+        } else if (flag == "--trace-sss") {
+            traceSss = true;
         } else if (flag == "--mic" && i + 1 < argc) {
             microphones.emplace_back(argv[++i]);
         } else {
@@ -276,7 +320,7 @@ int main(int argc, char** argv) {
         }
     }
     try {
-        return run(argv[1], argv[2], horizontal, microphones);
+        return run(argv[1], argv[2], horizontal, microphones, traceSss);
     } catch (const std::exception& ex) {
         std::cerr << "offline-audio-integration=fail: " << ex.what() << '\n';
         return 1;
